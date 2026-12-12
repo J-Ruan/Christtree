@@ -4,6 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#040d20" />
+    <meta name="description" content="指尖轻旋，星光成树。点亮树顶的星，许一个冬夜的愿望。" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23081731'/%3E%3Cpath d='M20 3l4 12h13l-10 8 4 12-11-7-11 7 4-12-10-8h13z' fill='%23ffdc85'/%3E%3C/svg%3E"
+    />
     <title>Starry Christmas · 星光圣诞树</title>
     <style>
       @font-face {
@@ -35,72 +40,207 @@
         user-select: none;
         -webkit-user-select: none;
       }
+      #lights {
+        -webkit-tap-highlight-color: transparent;
+      }
+      #lights:focus-visible {
+        outline: 1px solid #ffe4a488;
+        outline-offset: -6px;
+      }
       header {
         position: absolute;
-        top: 78%;
+        top: 77.2%;
         width: 100%;
         text-align: center;
         pointer-events: none;
-        animation: appear 2.4s 0.35s both;
+        animation: appear 2.2s 0.2s both;
       }
       h1 {
+        margin: 0;
         font:
-          500 min(8.8vh, 11.2vw) / 1.1 Cormorant,
+          500 min(9vh, 11.45vw) / 1.1 Cormorant,
           'Times New Roman',
           serif;
-        letter-spacing: 0.034em;
-        margin: 0;
+        letter-spacing: 0.035em;
         white-space: nowrap;
-        background: linear-gradient(#ffe2ac 8%, #fff8de 39%, #ffe5b4 65%, #da9c54 97%);
+        color: transparent;
+        background: linear-gradient(#ffdea1 6%, #fff9e7 43%, #ffe5b1 67%, #d29553 97%);
         background-clip: text;
         -webkit-background-clip: text;
-        color: transparent;
-        filter: drop-shadow(0 0 13px #f8b4595c);
+        filter: drop-shadow(0 0 15px #f8b45950);
       }
       p {
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 1.45em;
-        margin: 1.6vh 0 0;
+        margin: 1.56vh 0 0;
         font:
           400 clamp(12px, min(1.87vh, 3.35vw), 21px) / 1.6 'Songti SC',
           STSong,
           'Noto Serif CJK SC',
           'SimSun',
           serif;
-        letter-spacing: 0.28em;
-        color: #f2dfbf;
-        text-indent: 0.28em;
+        letter-spacing: 0.26em;
+        color: #f8e5c5;
         text-shadow: 0 1px 5px #03091a;
       }
-      i {
-        width: min(8vw, 68px);
-        height: 1px;
-        background: linear-gradient(90deg, transparent, #eec787);
-        position: relative;
-      }
-      i:after {
+      p::before,
+      p::after {
         content: '';
-        position: absolute;
-        top: -3px;
-        right: -7px;
-        width: 7px;
-        height: 7px;
-        background: #ffe0a0;
-        clip-path: polygon(50% 0, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0 50%, 35% 35%);
+        width: min(8vw, 72px);
+        height: 9px;
+        background:
+          linear-gradient(90deg, transparent, #f2cf91) left center / calc(100% - 8px) 1px no-repeat,
+          radial-gradient(ellipse 1.4px 4.5px at calc(100% - 4px) center, #ffe4ad, transparent),
+          radial-gradient(ellipse 4.5px 1.4px at calc(100% - 4px) center, #ffe4ad, transparent);
       }
-      i:last-child {
+      p::after {
         transform: rotate(180deg);
+      }
+      #greeting {
+        text-indent: 0.26em;
+        transition:
+          opacity 0.48s,
+          filter 0.48s;
+      }
+      #greeting.changing {
+        opacity: 0;
+        filter: blur(5px);
+      }
+      #guide {
+        position: fixed;
+        bottom: max(2.15%, env(safe-area-inset-bottom));
+        width: 100%;
+        text-align: center;
+        color: #d7e4fc;
+        letter-spacing: 0.19em;
+        font:
+          400 clamp(11px, 1.42vh, 16px) / 1.55 'Songti SC',
+          STSong,
+          'Noto Serif CJK SC',
+          serif;
+        opacity: 0;
+        pointer-events: none;
+        animation: hint 8s 5.1s both;
+      }
+      @keyframes hint {
+        0%,
+        100% {
+          opacity: 0;
+        }
+        21%,
+        76% {
+          opacity: 0.72;
+        }
+      }
+      #music {
+        position: absolute;
+        top: calc(env(safe-area-inset-top) + clamp(13px, 3.6vh, 42px));
+        right: calc(env(safe-area-inset-right) + clamp(14px, 2.6vw, 46px));
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        place-items: center;
+        border: 1px solid #ffe0a653;
+        background: #06142e85;
+        color: #ffe7b8;
+        transition:
+          background 0.4s,
+          border-color 0.4s,
+          box-shadow 0.4s;
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #music:hover,
+      #music[aria-pressed='true'] {
+        border-color: #ffe2aaa8;
+        background: #ffc65f17;
+        box-shadow:
+          0 0 23px #ffbe5321,
+          inset 0 0 17px #ffbe5317;
+      }
+      #music:focus-visible {
+        outline: 2px solid #ffe6ad;
+        outline-offset: 3px;
+      }
+      #music svg {
+        width: 21px;
+        height: 21px;
+      }
+      #music[aria-pressed='true'] svg {
+        display: none;
+      }
+      #music[aria-pressed='false'] .bars {
+        display: none;
+      }
+      .bars {
+        height: 18px;
+        display: flex;
+        gap: 3px;
+        align-items: center;
+      }
+      .bars i {
+        height: 13px;
+        width: 1.5px;
+        border-radius: 1px;
+        background: currentColor;
+        animation: beat 0.83s infinite alternate ease-in-out;
+      }
+      .bars i:nth-child(even) {
+        height: 18px;
+        animation-delay: -0.7s;
+        animation-duration: 0.64s;
+      }
+      .bars i:nth-child(3) {
+        animation-delay: -0.32s;
+        height: 16px;
+      }
+      .bars i:last-child {
+        animation-delay: -0.48s;
+      }
+      @keyframes beat {
+        from {
+          transform: scaleY(0.33);
+        }
+        to {
+          transform: scaleY(1);
+        }
+      }
+      @keyframes appear {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
       }
       @media (max-aspect-ratio: 3/5) {
         header {
-          top: 76%;
+          top: 75.2%;
         }
         p {
-          margin-top: 1.9vh;
-          letter-spacing: 0.2em;
-          gap: 1.1em;
+          margin-top: 1.83vh;
+          letter-spacing: 0.18em;
+          gap: 0.9em;
+        }
+        #guide {
+          bottom: max(4%, env(safe-area-inset-bottom));
+        }
+      }
+      @media (max-height: 600px), (max-width: 340px) {
+        #guide {
+          display: none;
+        }
+        p {
+          gap: 0.48em;
+          letter-spacing: 0.14em;
         }
       }
       @media (max-height: 480px) {
@@ -112,19 +252,14 @@
           font-size: clamp(10px, 3vh, 13px);
         }
       }
-      @keyframes appear {
-        from {
-          opacity: 0;
-          transform: translateY(9px);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
       @media (prefers-reduced-motion: reduce) {
-        header {
+        header,
+        #guide,
+        .bars i {
           animation: none;
+        }
+        #greeting {
+          transition: none;
         }
       }
     </style>
@@ -132,11 +267,35 @@
   <body>
     <main aria-label="星光圣诞树">
       <canvas id="night" aria-hidden="true"></canvas>
-      <canvas id="lights" aria-label="星光聚散成圣诞树，轻点树身可让星光绽放"></canvas>
+      <canvas
+        id="lights"
+        tabindex="0"
+        role="button"
+        aria-label="星光圣诞树。按回车或空格绽放，左右键旋转，W 键许愿。"
+        aria-keyshortcuts="Enter Space ArrowRight ArrowLeft W"
+      ></canvas>
       <header>
         <h1 lang="en">Merry Christmas</h1>
-        <p><i></i>愿所有温柔与美好，都如期而至。<i></i></p>
+        <p><span id="greeting" aria-live="polite">愿所有温柔与美好，都如期而至。</span></p>
       </header>
+      <div id="guide" aria-hidden="true">轻触绽放　·　滑动旋转　·　点亮树顶许愿</div>
+      <button type="button" id="music" aria-label="音乐盒" title="播放音乐盒" aria-pressed="false">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linejoin="round"
+        >
+          <path d="M8.5 17.5V6l11-2.8v11.5M8.5 9.2l11-2.8" />
+          <g fill="currentColor" stroke="none">
+            <ellipse cx="6" cy="17.7" rx="3.5" ry="2.55" transform="rotate(-18 6 17.7)" />
+            <ellipse cx="17" cy="14.9" rx="3.5" ry="2.55" transform="rotate(-18 17 14.9)" />
+          </g>
+        </svg>
+        <span aria-hidden="true" class="bars"><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
     </main>
     <script>
       'use strict';
@@ -159,7 +318,9 @@
           return seed / 4294967296;
         }
         const jitter = () => rand() + rand() - 1;
-        let W, H, D, X, Y, L, R, base, unit, compact, limit;
+        // All world coordinates are CSS pixels. X is the tree axis, Y is its tip,
+        // L its height and R the radius of the lowest tier. D is the static layer DPR.
+        let W, H, D, X, Y, L, R, base, unit, compact;
         let stars = [],
           flakes = [],
           dust = [],
@@ -174,8 +335,137 @@
           quality = 1,
           samples = 0,
           cost = 0;
-        const pointer = { x: 0, y: 0, power: 0, active: false };
+
+        // A small music box. Keep the audio clock separate from animation frames.
+        const box = document.getElementById('music');
+        const AudioEngine = window.AudioContext || window.webkitAudioContext;
+        let audio,
+          master,
+          echo,
+          scheduler,
+          nextBeat,
+          beat = 0,
+          muting,
+          playing = false;
+        const melody = [
+          [76, 79, 81, 83],
+          [79, 0, 76, 74],
+          [72, 74, 76, 79, 0, 76],
+          [74, 0, 0, 0, 67],
+          [72, 0, 76, 79, 81],
+          [83, 0, 86, 88],
+          [86, 0, 83, 79, 0, 76],
+          [74, 0, 0, 0, 67, 71],
+          [72, 76, 79, 84],
+          [83, 0, 79, 76, 74],
+          [72, 0, 76, 81, 0, 79],
+          [76, 0, 0, 74],
+          [72, 74, 76, 79, 0, 81],
+          [83, 0, 79, 74, 0, 71],
+          [72, 0, 79, 76],
+          [72, 0, 0, 0, 67, 71],
+        ];
+        const bass = [48, 47, 45, 43, 41, 40, 41, 43, 45, 40, 41, 43, 41, 43, 48, 48];
+
+        function bell(note, when, volume, length) {
+          // A slightly inharmonic upper partial gives the attack a glass-like ring.
+          const hz = 440 * 2 ** ((note - 69) / 12);
+          for (let i = 0; i < 3; i++) {
+            const osc = audio.createOscillator(),
+              env = audio.createGain();
+            const life = length / (1 + i * 1.35);
+            osc.frequency.value = hz * [1, 2.002, 4.014][i];
+            env.gain.setValueAtTime(0, when);
+            env.gain.linearRampToValueAtTime(volume * [1, 0.23, 0.048][i], when + 0.012);
+            env.gain.exponentialRampToValueAtTime(0.0001, when + life);
+            osc.connect(env);
+            env.connect(master);
+            env.connect(echo);
+            osc.start(when);
+            osc.stop(when + life + 0.05);
+          }
+        }
+        function score() {
+          if (!playing || document.hidden || audio.state !== 'running') return;
+          // Never catch up with a rush of stale notes after suspension.
+          nextBeat = max(nextBeat, audio.currentTime + 0.02);
+          while (nextBeat < audio.currentTime + 0.38) {
+            const bar = floor(beat / 6),
+              count = beat % 6;
+            const note = melody[bar][count];
+            if (note) bell(note, nextBeat, count === 0 ? 0.128 : 0.094, 2.84);
+            if (count === 0 || count === 3) bell(bass[bar] + (count === 0 ? 0 : 12), nextBeat, 0.102, 3.94);
+            nextBeat += 0.365 + 0.014 * sin((beat * PI) / 3);
+            beat = (beat + 1) % (melody.length * 6);
+          }
+        }
+        function chime(notes) {
+          if (!playing || audio.state !== 'running') return;
+          notes.forEach((key, i) => bell(key, audio.currentTime + i * 0.145, 0.078, 2.05));
+        }
+        function soundState() {
+          clearInterval(scheduler);
+          clearTimeout(muting);
+          box.setAttribute('aria-pressed', String(playing));
+          box.title = playing ? '关闭音乐盒' : '播放音乐盒';
+          if (!audio) return;
+          const on = playing && !document.hidden;
+          master.gain.setTargetAtTime(on ? 0.6 : 0, audio.currentTime, 0.047);
+          if (on) {
+            audio
+              .resume()
+              .then(score)
+              .catch(() => {
+                playing = false;
+                soundState();
+              });
+            scheduler = setInterval(score, 160);
+          } else {
+            muting = setTimeout(() => audio.suspend(), 260);
+          }
+        }
+        if (!AudioEngine) box.remove();
+        box.addEventListener('click', () => {
+          if (!audio) {
+            try {
+              audio = new AudioEngine();
+              master = audio.createGain();
+              master.gain.value = 0;
+              master.connect(audio.destination);
+              echo = audio.createDelay(1);
+              echo.delayTime.value = 0.54;
+              const tail = audio.createGain();
+              tail.gain.value = 0.18;
+              echo.connect(tail);
+              tail.connect(master);
+              nextBeat = audio.currentTime + 0.05;
+            } catch {
+              box.remove();
+              return;
+            }
+          }
+          playing = !playing;
+          soundState();
+        });
+
+        const glowTextures = new Map();
         function halo(ctx, x, y, w, h, rgb, alpha) {
+          // Share a small transparency mask instead of rasterizing a new radial
+          // gradient at full screen resolution for every pulse.
+          if (ctx === c) {
+            let stamp = glowTextures.get(rgb);
+            if (!stamp) {
+              stamp = document.createElement('canvas');
+              stamp.width = stamp.height = 192;
+              halo(stamp.getContext('2d'), 96, 96, 96, 96, rgb, 1);
+              glowTextures.set(rgb, stamp);
+            }
+            const old = ctx.globalAlpha;
+            ctx.globalAlpha = old * alpha;
+            ctx.drawImage(stamp, x - w, y - h, w * 2, h * 2);
+            ctx.globalAlpha = old;
+            return;
+          }
           ctx.save();
           ctx.translate(x, y);
           ctx.scale(w, h);
@@ -204,220 +494,403 @@
             (noiseMap[(i + 256) & 65535] * (1 - u) + noiseMap[(i + 257) & 65535] * u) * v
           );
         }
-        function clouds() {
-          const layer = document.createElement('canvas'),
-            w = (layer.width = min(1100, Math.ceil(W))),
-            h = (layer.height = Math.ceil((H * 0.72 * w) / W));
+        // The sky, mountains, snow and lake are drawn only on resize.
+        function skyLight(shore) {
+          const w = min(1160, Math.ceil(W)),
+            h = min(900, Math.ceil((shore * w) / W));
+          const layer = document.createElement('canvas');
+          layer.width = w;
+          layer.height = h;
           const ctx = layer.getContext('2d'),
-            map = ctx.createImageData(w, h);
-          for (let j = 0, k = 0; j < h; j++)
-            for (let i = 0; i < w; i++, k += 4) {
-              let x = i / h,
-                y = j / h,
-                n = 0;
-              for (let f = 2, a = 0.52; f < 160; f *= 2, a *= 0.61)
-                n += (noise(x * f, y * f + 12) - 0.5) * a;
-              const d = y - 0.43 + (x - (w / h) * 0.5) * 0.31 + n * 0.42;
-              const band = Math.exp(-d * d * 26);
-              const light = max(0, (n + 0.28) * (16 + band * 77) + jitter() * 4);
-              map.data[k] = light * 0.54;
-              map.data[k + 1] = light * 0.73;
-              map.data[k + 2] = light;
-              map.data[k + 3] = 255;
-            }
-          ctx.putImageData(map, 0, 0);
-          bg.globalCompositeOperation = 'lighter';
-          bg.drawImage(layer, 0, 0, W, H * 0.72);
-          bg.globalCompositeOperation = 'source-over';
-        }
-        function fir(x, y, h, color, snow) {
-          const w = h * (0.105 + rand() * 0.105);
-          bg.fillStyle = color;
-          bg.fillRect(x - w * 0.02, y - h, w * 0.04, h);
-          for (let j = 1; j <= 30; j++) {
-            const u = j / 30,
-              cy = y - h + h * u * 0.92;
-            for (let s = -1; s <= 1; s += 2) {
-              const dx = s * w * (0.68 + rand() * 0.47) * pow(u, 0.82),
-                dy = (0.02 + u * 0.1) * h * (0.6 + rand() * 0.6);
-              bg.beginPath();
-              bg.moveTo(x, cy - h * 0.05);
-              for (let l = 1; l <= 7; l++)
-                bg.lineTo(x + (dx * l) / 7, cy + (dy * l) / 7 - rand() * h * 0.037);
-              for (let l = 7; l >= 0; l--)
-                bg.lineTo(x + (dx * l) / 7, cy + (dy * l) / 7 + rand() * h * 0.052);
-              bg.closePath();
-              bg.fillStyle = color;
-              bg.fill();
-              if (snow) {
-                bg.fillStyle = snow;
-                for (let l = 0; l < 6; l++) {
-                  const t = rand(),
-                    px = x + dx * t,
-                    py = cy + dy * t - h * 0.012;
-                  bg.beginPath();
-                  bg.moveTo(px, py);
-                  bg.lineTo(px + dx * 0.28, py + dy * 0.25);
-                  bg.lineTo(px + dx * 0.1, py - h * rand() * 0.028);
-                  bg.fill();
-                }
-              }
-            }
-          }
-        }
-        function landscape() {
-          const g = bg.createLinearGradient(0, 0, 0, H);
-          for (const [y, color] of [
-            [0, '#02081b'],
-            [0.37, '#081d40'],
-            [0.63, '#1e3b64'],
-            [0.7, '#294774'],
-            [0.71, '#10284b'],
-            [0.81, '#07142c'],
-            [1, '#010617'],
+            im = ctx.createImageData(w, h);
+          const g = bg.createLinearGradient(0, 0, 0, shore);
+          for (const [at, color] of [
+            [0, '#020719'],
+            [0.33, '#071634'],
+            [0.67, '#132e53'],
+            [0.87, '#385379'],
+            [1, '#b5b4bd'],
           ])
-            g.addColorStop(y, color);
+            g.addColorStop(at, color);
           bg.fillStyle = g;
           bg.fillRect(0, 0, W, H);
-          clouds();
-          halo(bg, X, H * 0.47, L * 0.95, L * 0.77, '42,103,155', 0.29);
-          // Layered alpine horizon, with the lightest ridge in the distance.
-          const shore = 0.706 * H;
-          for (let z = 0; z < 4; z++) {
-            const color = ['#1e3657', '#192f50', '#102341', '#08152b'][z];
-            let next = 0;
-            for (let x = 0; x < W; x++) {
-              const side = abs(x - X) / X,
-                q = x / H + z * 8;
+          // Curl a thin auroral veil around the band of stardust.
+          for (let i = 0; i < w; i++) {
+            const x = (i - w * 0.5) / h,
+              nx = x + 16;
+            const veil =
+              0.5 + 0.12 * sin(x * 4 + 0.8) + 0.038 * cos(x * 11) + 0.07 * (noise(nx * 9, 6) - 0.5);
+            const ray = 0.6 + 0.52 * noise(nx * 31, 72) + 0.24 * noise(nx * 162, 61);
+            for (let j = 0, k = i * 4; j < h; j++, k += w * 4) {
+              const y = j / h;
               let n = 0;
-              for (let f = 4; f < 600; f *= 2) n += ((noise(q * f, 36 + z) - 0.5) * 0.72) / f;
-              const y =
+              for (let f = 2, a = 0.54; f <= 256; f *= 2, a *= 0.62)
+                n += (noise(nx * f, y * f + 7) - 0.5) * a;
+              const d = y - 0.417 + x * 0.32 + n * 0.36;
+              const band = Math.exp(-d * d * 28);
+              const skyDust = max(0, (n + 0.31) * (14 + band * 64) + jitter() * 7);
+              const ht = veil - y + n * 0.06;
+              const curtain =
+                ray * ease((ht + 0.1) * 9) * Math.exp(-Math.max(0, ht) * 8) * ease(abs(x) * 1.9);
+              const light = (skyDust * 0.5 + 24) * curtain;
+              im.data[k] = skyDust * 0.52 + light * 0.17;
+              im.data[k + 1] = skyDust * 0.68 + light;
+              im.data[k + 2] = skyDust + light * 0.95;
+              im.data[k + 3] = 255;
+            }
+          }
+          ctx.putImageData(im, 0, 0);
+          bg.globalCompositeOperation = 'lighter';
+          bg.drawImage(layer, 0, 0, W, shore);
+          halo(bg, X, shore * 0.64, H * 0.57, H * 0.53, '30,79,121', 0.36);
+          for (let i = 0; i < Math.min(W * H * 0.006, 7200); i++) {
+            const x = rand() * W,
+              y = (0.42 + jitter() * 0.33) * shore - (x - X) * 0.32,
+              d = rand() ** 4 * 1.25 + 0.34;
+            bg.fillStyle = i % 7 ? '#bedaff' : '#fff3dc';
+            bg.globalAlpha = 0.13 + 0.58 * rand();
+            bg.fillRect(x, y, d, d);
+          }
+          bg.globalAlpha = 1;
+          bg.globalCompositeOperation = 'source-over';
+        }
+
+        function snowFaces(ridge, shore) {
+          // Project the ridgeline down the slopes and break it up with wind-scoured snow.
+          const w = min(W, 1500),
+            h = Math.round(shore * 0.57);
+          const rock = document.createElement('canvas');
+          rock.width = w;
+          rock.height = h;
+          const ctx = rock.getContext('2d'),
+            m = ctx.createImageData(w, h);
+          for (let i = 0; i < w; i++) {
+            const x = floor((i * W) / w);
+            const sign = x < X ? 1 : -1;
+            const strength = clamp(((shore - ridge[x]) / H) * 6 - 0.46);
+            const lo = max(0, floor(h - shore + ridge[x]));
+            for (let j = lo; j < min(h, lo + H * 0.16); j++) {
+              const y = j - lo;
+              const k = (j * w + i) * 4;
+              const s = (x - sign * y * 0.59) / H;
+              const t = y / H;
+              const n = noise(s * 19, t * 14) - 0.5;
+              const grain = noise(s * 57 + n, t * 24) + 0.4 * noise(s * 175, t * 82) - 0.7;
+              const q = x + sign * y * (n * 0.96 + grain * 0.26 - 0.62);
+              const l = ridge[max(0, min(W, floor(q - H * 0.008)))],
+                r = ridge[max(0, min(W, floor(q + H * 0.008)))];
+              const side = clamp(
+                0.28 + ((sign * (r - l)) / H) * 32 + n * 0.57 + grain * 0.64 + jitter() * 0.22,
+              );
+              const light = side * strength * clamp(1 - t * 7.5 + grain * 0.32 + n * 0.45);
+              m.data[k] = 161;
+              m.data[k + 1] = 203;
+              m.data[k + 2] = 252;
+              m.data[k + 3] = light * 78;
+            }
+          }
+          ctx.putImageData(m, 0, 0);
+          bg.drawImage(rock, 0, shore - h, W, h);
+        }
+
+        function ridges(shore) {
+          for (let z = 0; z < 3; z++) {
+            const color = ['#293f63', '#1e3455', '#10233f'][z];
+            const ridge = new Float32Array(W + 1);
+            for (let x = 0; x <= W; x++) {
+              const u = (x - X) / X,
+                q = 4 * u + 8 * z;
+              let crags = 0;
+              for (let f = 1; f <= 256; f *= 2) crags += ((noise(q * f, 36 + z) - 0.5) * 0.089) / f ** 0.72;
+              const peaks =
+                0.094 * max(0, 1 - 3.16 * abs(abs(u) - (u < 0 ? 0.59 : 0.68))) + 0.021 * sin(u * 17 + z);
+              ridge[x] =
                 shore -
                 H *
                   max(
-                    0.025,
-                    0.077 -
-                      z * 0.018 +
-                      side * (0.13 - z * 0.02) +
-                      n * (1 - z * 0.24) * (0.18 + side * 0.74),
+                    0.047 - z * 0.012,
+                    0.1 -
+                      0.031 * z +
+                      0.082 * abs(u) +
+                      (crags + peaks) * (0.97 - 0.29 * z) * (compact ? 0.71 : 1),
                   );
-              bg.fillStyle = color;
-              bg.fillRect(x, y, 1.2, max(0, shore - y));
-              if (z < 2) {
-                bg.fillStyle = 'rgba(164,201,244,' + 0.055 * noise(q * 50, 21) + ')';
-                bg.fillRect(x, y, 1.2, H * (0.004 + noise(q * 31, 3) * 0.022));
-              } else if (x >= next) {
-                const h = H * (0.009 + rand() * 0.029) * (z - 1);
-                fir(x, min(shore, y + h * 0.55), h, color);
-                next = x + 1 + h * 0.11;
+            }
+            bg.fillStyle = color;
+            bg.beginPath();
+            bg.moveTo(0, shore);
+            for (let x = 0; x <= W; x++) bg.lineTo(x, ridge[x]);
+            bg.lineTo(W, shore);
+            bg.fill();
+            if (z === 0) snowFaces(ridge, shore);
+            if (z > 0) {
+              for (let x = 0; x < W; ) {
+                const h = H * (0.004 + rand() * 0.02) * (z === 2 ? 1.58 : 1);
+                fir(x, ridge[floor(x)] + h * 0.53, h, color);
+                x += 1 + h * 0.15;
               }
             }
-            halo(bg, X, shore, W * 0.81, H * 0.13, '117,161,218', 0.145);
+            halo(
+              bg,
+              X,
+              shore - H * 0.034,
+              W * 0.95,
+              H * (0.21 - z * 0.042),
+              '150,193,247',
+              0.41 - z * 0.075,
+            );
           }
-          for (let i = 0; i < 120; i++) {
-            const x = X + (i % 2 ? 1 : -1) * W * (0.23 + rand() * 0.25),
-              y = shore - H * (0.02 + 0.024 * rand() + 0.012 * sin(x * 0.05));
-            if (noise(x * 0.032, 22) > 0.52) bg.drawImage(gold, x - 4, y - 4, 8, 8);
+        }
+
+        function fir(x, y, h, ink, snow) {
+          const w = h * (0.132 + rand() * 0.094);
+          const count = snow ? 22 : 11;
+          bg.fillStyle = ink;
+          bg.fillRect(x - 0.014 * w, y - h * 0.987, 0.028 * w, h * 0.987);
+          // A single jagged silhouette for distant trees.
+          bg.beginPath();
+          bg.moveTo(x, y - h);
+          for (const sign of [-1, 1]) {
+            for (let j = 1; j <= count; j++) {
+              const v = (sign < 0 ? j : count + 1 - j) / count;
+              const radius = w * v * (0.58 + rand() * 0.54),
+                cy = y - h + v * 0.94 * h;
+              bg.lineTo(x + sign * radius * (sign < 0 ? 0.5 : 1), cy + (sign < 0 ? -0.03 : 0.035) * h);
+              bg.lineTo(x + sign * radius * (sign < 0 ? 1 : 0.5), cy + (sign < 0 ? 0.035 : -0.03) * h);
+            }
+            if (sign < 0) bg.lineTo(x, y - h * 0.09);
           }
-          for (let i = 0; i < 2300; i++) {
-            bg.fillStyle = 'rgba(135,184,231,' + rand() * 0.085 + ')';
-            bg.fillRect(rand() * W, shore + rand() * H * 0.27, rand() * W * 0.055, 0.5);
-          }
-          // Dark banks and closer, snow-dusted trees frame the lake.
-          for (const s of [-1, 1]) {
-            const edge = s < 0 ? 0 : W;
-            for (let j = 0; j < 2; j++) {
-              const bank = W * (0.32 - 0.065 * j);
+          bg.fill();
+          if (!snow) return;
+          // Clusters of drooping needles, with a cold rim on their upper surfaces.
+          for (let j = 1; j <= count; j++) {
+            const f = j / count;
+            for (const side of [-1, 1]) {
+              const span = side * w * (0.061 + f) * (0.66 + 0.4 * rand());
+              const cx = x + span * 0.09,
+                cy = y - h + f * h * 0.88;
+              const drop = (0.03 + 0.059 * f) * h * (0.69 + 0.59 * rand());
+              const n = h > 90 ? 16 : 6;
+              bg.fillStyle = ink;
               bg.beginPath();
-              bg.moveTo(edge - s * bank, shore);
-              bg.quadraticCurveTo(
-                edge - s * bank * 0.27,
-                shore + H * 0.016,
-                edge,
-                shore + H * (0.066 + j * 0.058),
-              );
-              bg.lineTo(edge, shore - H * 0.04);
-              bg.closePath();
-              bg.fillStyle = j ? '#030b1b' : '#0a1830';
-              bg.fill();
-              let x = bank;
-              while (x > 0) {
-                const u = 1 - x / bank,
-                  y = shore + H * (u * u * (0.042 + 0.043 * j));
-                const h = H * (0.008 + u ** 1.45 * (0.1 + 0.32 * rand())) * (j ? 0.98 : 0.79);
-                fir(edge - s * x, y, h, j ? '#030c1c' : '#091831', j ? '#091930' : '#132440');
-                bg.fillStyle = j ? '#030b1b' : '#0a1830';
-                bg.fillRect(edge - s * x, y - h * 0.16, s * (x + 1), h * 0.16);
-                x -= max(2, h * (0.046 + rand() * 0.108));
+              bg.moveTo(x, cy - 0.024 * h);
+              for (let i = 0; i < n; i++) {
+                const u = i / n,
+                  px = cx + span * u,
+                  py = cy + drop * (1 - (1 - u) ** 1.5);
+                const step = 0.08 + 0.17 * (1 - u);
+                bg.lineTo(px, py - drop * rand() * 0.36);
+                bg.lineTo(px + span * step, py);
               }
+              for (let i = n; i >= 0; i--) {
+                const u = i / n,
+                  px = cx + span * u,
+                  py = cy + drop * (1 - (1 - u) ** 1.5);
+                bg.lineTo(px + span * 0.14, py + rand() * drop * (1.05 - u * 0.61));
+                bg.lineTo(px, py);
+              }
+              bg.fill();
+              bg.fillStyle = snow;
+              bg.globalAlpha = (0.19 + 0.55 * rand()) * (x < X === side > 0 ? 1 : 0.63);
+              bg.beginPath();
+              for (let i = 0; i < n; i++) {
+                const u = rand(),
+                  px = cx + span * u,
+                  py = cy + drop * (1 - (1 - u) ** 1.5) - h * 0.008;
+                const r = drop * (0.04 + rand() * 0.12);
+                bg.moveTo(px - r, py - r * 0.53);
+                bg.quadraticCurveTo(px - r * 0.23, py - r * 1.5, px + r, py);
+                bg.lineTo(px + side * r * 2.1, py + r * 0.68);
+                bg.lineTo(px, py + r * 0.46);
+              }
+              bg.fill();
+              bg.globalAlpha = 1;
             }
-            fir(edge - s * W * 0.029, H * 0.808, H * (s < 0 ? 0.56 : 0.48), '#020918', '#0a182e');
           }
-          halo(bg, X, H * 0.727, W * 0.64, H * 0.072, '4,13,34', 0.77);
-          const shade = bg.createLinearGradient(0, 0.71 * H, 0, H);
+        }
+
+        function forest(shore) {
+          for (let layer = 0; layer < 2; layer++) {
+            const color = layer ? '#06142c' : '#102444';
+            for (let x = 0; x < W; ) {
+              const side = abs(x - X) / X;
+              const edge =
+                (0.016 + side ** 1.5 * (layer ? 0.068 : 0.145)) * (0.52 + noise((x / H) * 6, layer + 42));
+              const y = shore - H * edge;
+              bg.fillStyle = color;
+              bg.fillRect(x, y, 10, shore - y);
+              const h = H * (0.013 + rand() ** 2 * 0.052) * (0.53 + side);
+              fir(x, y + h * 0.32, h, color);
+              x += min(9, h * (0.06 + 0.11 * rand()));
+            }
+            halo(bg, X, shore, W * 0.82, H * 0.098, '119,163,212', layer ? 0.23 : 0.32);
+          }
+          // Distant, warm windows and their pools of mist.
+          for (let j = 0; j < 11; j++) {
+            const x = X + W * (j % 2 ? 1 : -1) * (0.203 + rand() * 0.216),
+              y = shore - H * (0.008 + rand() * 0.016);
+            halo(bg, x, y, H * 0.053, H * 0.032, '250,142,56', 0.24);
+            for (let i = 0; i < 10; i++) {
+              const px = x + H * 0.034 * jitter(),
+                py = y + H * 0.008 * jitter(),
+                d = (3 + rand() * 11) * unit;
+              bg.drawImage(gold, px - d / 2, py - d / 2, d, d);
+            }
+          }
+        }
+
+        function lake(shore) {
+          // Sample the real skyline in displaced scanlines to break up the reflection.
+          const h = H - shore;
+          const reflection = document.createElement('canvas');
+          reflection.width = sky.width;
+          reflection.height = Math.ceil(h * D);
+          const ctx = reflection.getContext('2d');
+          for (let i = 0; i < reflection.height; ) {
+            const u = i / reflection.height,
+              dy = 1 + floor(rand() * (1 + u * 6));
+            const offset = jitter() * (2 + 36 * u) * D;
+            const y = (shore - h * u * 0.94) * D;
+            ctx.drawImage(sky, 0, y - dy, sky.width, dy, offset, i, sky.width, dy);
+            i += dy;
+          }
+          bg.fillStyle = '#0e213b';
+          bg.fillRect(0, shore, W, h);
+          bg.globalAlpha = 0.56;
+          bg.drawImage(reflection, 0, shore, W, h);
+          bg.globalAlpha = 1;
+          for (let i = 0; i < 2200; i++) {
+            const u = rand(),
+              x = rand() * W,
+              y = shore + u * h;
+            bg.fillStyle = i % 3 ? '#87b4eb' : '#030919';
+            bg.globalAlpha = rand() * 0.084;
+            bg.fillRect(x, y, H * (0.004 + rand() * (0.009 + u * 0.07)), 0.35 + rand() * 0.52);
+          }
+          bg.globalAlpha = 1;
+          for (const side of [-1, 1]) {
+            const edge = side < 0 ? 0 : W;
+            const bank = W * (side < 0 ? 0.266 : 0.212);
+            const depth = H * (side < 0 ? 0.17 : 0.139);
+            const waterline = (u) => shore + depth * u ** 2 * (0.85 + 0.15 * sin(u * 14));
+            bg.beginPath();
+            bg.moveTo(edge - side * bank, shore);
+            for (let i = 0; i <= 100; i++) {
+              const u = i / 100;
+              bg.lineTo(edge - side * bank * (1 - u), waterline(u) + jitter() * 1.6 * u);
+            }
+            bg.lineTo(edge, shore);
+            bg.closePath();
+            bg.fillStyle = '#06142b';
+            bg.fill();
+            for (let x = bank; x >= 0; ) {
+              const u = 1 - x / bank,
+                y = waterline(u);
+              const height = H * (0.004 + 0.026 * u + u ** 1.74 * (0.09 + 0.24 * rand()));
+              fir(edge - side * x, y - height * 0.04, height, '#040e22', '#1d3557');
+              x -= max(1, height * (0.06 + rand() * 0.12));
+            }
+            const big = H * (side < 0 ? 0.487 : 0.414);
+            fir(edge - side * min(0.042 * W, 0.052 * H), shore + 0.096 * H, big, '#020a1b', '#223a5d');
+          }
+          const shade = bg.createLinearGradient(0, shore, 0, H);
           shade.addColorStop(0, '#02071900');
-          shade.addColorStop(0.23, '#02071865');
-          shade.addColorStop(0.7, '#02071899');
-          shade.addColorStop(1, '#010516ee');
+          shade.addColorStop(0.36, '#020819af');
+          shade.addColorStop(1, '#010516f6');
           bg.fillStyle = shade;
-          bg.fillRect(0, 0.71 * H, W, 0.29 * H);
+          bg.fillRect(0, shore, W, h);
+        }
+        function landscape() {
+          const shore = Math.round(H * 0.672);
+          skyLight(shore);
+          ridges(shore);
+          forest(shore);
+          lake(shore);
+          const vignette = bg.createRadialGradient(
+            X,
+            H * 0.42,
+            H * 0.11,
+            X,
+            H * 0.42,
+            Math.hypot(W, H) * 0.56,
+          );
+          vignette.addColorStop(0.38, '#00051600');
+          vignette.addColorStop(1, '#00031497');
+          bg.fillStyle = vignette;
+          bg.fillRect(0, 0, W, H);
         }
         // Pre-render the different lenses once. Their luminous cores stay sharp at high DPR.
-        function sprite(rgb, style = 'dot') {
+        // Glass baubles use normal alpha blending so light reflects off their surface.
+        function bauble(silver) {
           const el = document.createElement('canvas');
           el.width = el.height = 128;
           const ctx = el.getContext('2d');
-          if (style === 'dot') el.tint = 'rgb(' + rgb + ')';
           ctx.translate(64, 64);
-          halo(ctx, 0, 0, 64, 64, rgb, style === 'orb' ? 0.36 : 0.15);
-          if (style === 'flare') {
-            for (let i = 0; i < 4; i++) {
+          halo(ctx, 0, 0, 64, 64, silver ? '197,230,255' : '255,166,64', 0.49);
+          ctx.fillStyle = '#fbd48f';
+          ctx.fillRect(-6, -34, 12, 11);
+          const g = ctx.createRadialGradient(6, -8, 1, 0, 0, 27);
+          const stops = silver
+            ? ['#fafdff', '#daedff', '#829db9', '#495877', '#bfd7fa', '#fffdeb']
+            : ['#fff8cd', '#ffdb81', '#df8b2e', '#a34314', '#ed9926', '#fff3bc'];
+          stops.forEach((color, i) => g.addColorStop([0, 0.31, 0.52, 0.72, 0.9, 1][i], color));
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(0, 0, 27, 0, tau);
+          ctx.fill();
+          ctx.fillStyle = '#fffdf2';
+          ctx.beginPath();
+          ctx.ellipse(-11, -13, 7, 4, -0.74, 0, tau);
+          ctx.fill();
+          ctx.fillStyle = '#fff6d5b3';
+          ctx.beginPath();
+          ctx.arc(12, 12, 3, 0, tau);
+          ctx.fill();
+          return el;
+        }
+        function sprite(rgb, star = false) {
+          const el = document.createElement('canvas');
+          el.width = el.height = 128;
+          const ctx = el.getContext('2d');
+          if (!star) el.tint = 'rgb(' + rgb + ')';
+          ctx.translate(64, 64);
+          halo(ctx, 0, 0, 64, 64, rgb, star ? 0.23 : 0.18);
+          halo(ctx, 0, 0, 26, 26, rgb, 0.55);
+          if (star) {
+            for (let i = 0; i < 8; i++) {
               ctx.rotate(PI / 4);
-              ctx.fillStyle = i % 2 ? '#fff5d9cb' : '#fff7e680';
-              const a = i % 2 ? 60 : 24;
+              const len = i % 2 ? (i % 4 === 1 ? 62 : 47) : 21;
+              ctx.fillStyle = i % 2 ? '#fff9e8' : '#fff8ddc7';
               ctx.beginPath();
-              ctx.moveTo(-a, 0);
-              ctx.quadraticCurveTo(0, -1, 0, -5);
-              ctx.quadraticCurveTo(0, -1, a, 0);
-              ctx.lineTo(0, 2);
+              ctx.moveTo(-5, 0);
+              ctx.quadraticCurveTo(-1, 7, 0, len);
+              ctx.quadraticCurveTo(1, 7, 5, 0);
               ctx.fill();
             }
           }
-          if (style === 'orb') {
-            const g = ctx.createRadialGradient(-7, -8, 0, 0, 0, 19);
-            ['#ffffff', '#fff6dc', 'rgb(' + rgb + ')', '#995621', '#ffedb5'].forEach((v, i) =>
-              g.addColorStop(i / 4, v),
-            );
-            ctx.fillStyle = g;
-            ctx.beginPath();
-            ctx.arc(0, 0, 19, 0, tau);
-            ctx.fill();
-          } else {
-            halo(ctx, 0, 0, 24, 24, rgb, 0.65);
-            ctx.fillStyle = 'rgb(' + rgb + ')';
-            ctx.beginPath();
-            ctx.arc(0, 0, 10, 0, tau);
-            ctx.fill();
-            ctx.fillStyle = '#fffffa';
-            ctx.beginPath();
-            ctx.arc(0, 0, 6, 0, tau);
-            ctx.fill();
-          }
+          ctx.fillStyle = 'rgb(' + rgb + ')';
+          ctx.beginPath();
+          ctx.arc(0, 0, star ? 7 : 10, 0, tau);
+          ctx.fill();
+          ctx.fillStyle = '#fffef8';
+          ctx.beginPath();
+          ctx.arc(0, 0, star ? 6 : 4.8, 0, tau);
+          ctx.fill();
           return el;
         }
-        const gold = sprite('255,178,77'),
-          cream = sprite('255,225,168'),
-          white = sprite('204,227,255'),
-          mint = sprite('133,242,209'),
-          flare = sprite('255,195,98', 'flare'),
-          ice = sprite('172,208,255', 'flare'),
-          orb = sprite('255,189,85', 'orb'),
-          pearl = sprite('218,243,255', 'orb');
+        const gold = sprite('255,175,74'),
+          cream = sprite('255,224,166'),
+          white = sprite('204,230,255'),
+          mint = sprite('141,235,213'),
+          frost = sprite('125,180,213'),
+          flare = sprite('255,188,89', true),
+          ice = sprite('169,216,255', true),
+          orb = bauble(false),
+          pearl = bauble(true);
         function light(img, x, y, size, a) {
           if (a < 0.018) return;
-          if (size <= 8 && img.tint) {
+          if (size <= 10.2 && img.tint) {
             // Single-pixel stardust needs no texture filtering.
-            const d = size * 0.18;
+            const d = size * 0.178;
             c.globalAlpha = clamp(a * 1.24);
             c.fillStyle = img.tint;
             c.fillRect(x - d * 0.5, y - d * 0.5, d, d);
@@ -478,63 +951,95 @@
               lastY: NaN,
             });
           }
-          const count = compact ? 3200 : 5450;
+          // A branch fans out into short, upturned sprays of pearl and gold.
+          // Vary the elevation of each tip to break the symmetry of the whorls.
+          const count = compact ? 3630 : 6030;
           for (let i = 0; i < count; i++) {
-            const tier = floor(rand() ** 0.66 * 11),
-              level = (tier + 1) / 11;
-            const branch = floor(rand() * (9 + tier * 2));
-            const t = rand() ** 0.78;
-            const a = (tau * branch) / (9 + tier * 2) + tier * 2.4 + jitter() * 0.14 + t * 0.12;
-            const variance = sin(branch * 357 + tier * 71);
-            const r =
-              (0.035 + 0.965 * level) * (0.11 + 0.89 * t) * (0.95 + 0.065 * variance) + jitter() * 0.026;
+            const tier = floor(rand() ** 0.64 * 10),
+              level = (tier + 1) / 10;
+            const n = 8 + tier * 2,
+              branch = floor(rand() * n);
+            const variation = sin(branch * 357 + tier * 71);
+            const u = rand() ** 0.64;
+            const spray = jitter();
+            const a = (tau * branch) / n + tier * 2.4 + spray * (0.17 + 0.06 * u) + 0.12 * u;
+            const r = (0.018 + level) * (0.13 + 0.87 * u) * (0.934 + 0.057 * variation) + jitter() * 0.02;
             const y =
-              level -
-              (1 - t) * (0.089 + 0.11 * level) +
-              sin(t * PI) * 0.024 +
-              variance * 0.012 +
-              jitter() * (0.014 + 0.025 * level);
+              level * 0.979 -
+              (0.095 + 0.089 * level) * (1 - u) ** 1.65 -
+              0.023 * u ** 6 +
+              variation * 0.011 +
+              jitter() * (0.012 + 0.021 * level) -
+              0.017 * abs(spray);
             if (y < 0) continue;
             const q = rand(),
-              img = q < 0.44 ? gold : q < 0.71 ? cream : q < 0.92 ? white : mint;
-            add(y, r, a, img, 3 + rand() ** 3 * 9, 0.36 + 0.68 * rand());
+              cool = u > 0.73 && q < 0.65;
+            const img = cool
+              ? q < 0.13
+                ? mint
+                : q < 0.45
+                  ? white
+                  : frost
+              : q < 0.47
+                ? gold
+                : q < 0.84
+                  ? cream
+                  : white;
+            add(y, r, a, img, 2.8 + rand() ** 3 * 8.8, 0.41 + 0.61 * rand());
           }
-          // A loose double filament with tiny satellites winds around the branches.
-          for (let i = 0; i < count * 0.32; i++) {
+          // The particle strands and the fine threads of light share one helix.
+          for (let i = 0; i < count * 0.258; i++) {
             const u = rand(),
-              a = u * tau * 4.18 + 1.3;
-            const scatter = i % 4 === 0 ? 0.026 : 0.002;
+              spread = i % 4 === 0 ? 0.032 : 0.006;
+            const a = turnAt(u);
             add(
-              0.028 +
-                0.936 * u +
-                jitter() * scatter +
-                0.006 * sin(a * 2 + u * 5) +
-                (i % 3 === 0 ? 0.013 : 0),
-              0.038 + u * 1.012 + jitter() * scatter * 2,
+              dropAt(u) + jitter() * spread + (i % 4 === 1 ? 0.012 : 0),
+              radiusAt(u) + jitter() * spread * 2,
               a,
               i % 5 ? gold : cream,
               3 + rand() ** 3 * 7,
-              0.69 + rand() * 0.31,
+              0.75 + rand() * 0.25,
               1,
             );
           }
-          for (let i = 0; i < 91; i++) {
-            const u = 0.054 + 0.9 * sqrt((i + 0.1) / 91);
+          for (let i = 0; i < 108; i++) {
+            const u = 0.05 + 0.9 * sqrt((i + 0.1) / 108);
             add(
               u,
-              0.025 + u * (0.75 + rand() * 0.25),
+              0.029 + u * (0.69 + rand() * 0.256),
               i * 2.4,
               i % 3 ? flare : ice,
-              13 + rand() * 28,
+              17 + rand() * 31,
               0.97,
               2,
             );
           }
-          for (let i = 0; i < 26; i++) {
-            const u = 0.09 + 0.86 * ((i + 0.3) / 26) ** 0.62;
-            add(u, 0.034 + 0.88 * u, 2.4 * i, i % 4 ? orb : pearl, 23 + rand() * 19, 1, 3);
+          for (let i = 0; i < 32; i++) {
+            const u = 0.084 + 0.846 * ((i + 0.3) / 32) ** 0.61;
+            add(
+              u,
+              0.047 + 0.856 * u,
+              2.4 * i,
+              i % 5 === 0 || i % 5 === 3 ? pearl : orb,
+              (16 + rand() * 14) * (0.83 + 0.34 * u),
+              1,
+              3,
+            );
           }
-          limit = points.length;
+        }
+
+        // Normalized height along the gold garland, measured from the star.
+        const turnAt = (u) => 1.51 + tau * (4.53 * u - 0.62 * u * u);
+        const radiusAt = (u) => 0.041 + u * 1.028;
+        const dropAt = (u) => 0.019 + 0.938 * u + 0.011 * sin(u * 31);
+        let spinAngle = 0,
+          wishTime = -10;
+        let pixelCap = Infinity;
+        function fitAnimation() {
+          const ratio = min(D, pixelCap, sqrt(2800000 / (W * H)));
+          canvas.width = Math.round(W * ratio);
+          canvas.height = Math.round(H * ratio);
+          c.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
         }
         function resize() {
           W = canvas.clientWidth;
@@ -542,16 +1047,14 @@
           if (!W || !H) return;
           compact = W < 700 || matchMedia('(pointer:coarse)').matches;
           D = min(devicePixelRatio || 1, compact ? 2 : 2.25, max(1, sqrt(4000000 / (W * H))));
-          for (const el of [sky, canvas]) {
-            el.width = Math.round(W * D);
-            el.height = Math.round(H * D);
-          }
+          sky.width = Math.round(W * D);
+          sky.height = Math.round(H * D);
           bg.setTransform(D, 0, 0, D, 0, 0);
-          c.setTransform(D, 0, 0, D, 0, 0);
+          fitAnimation();
           X = W / 2;
-          base = H * (W / H < 0.6 ? 0.677 : 0.697);
-          L = min(0.543 * H, W * 1.14);
-          R = min(L * 0.45, W * 0.41);
+          base = H * (W / H < 0.6 ? 0.669 : 0.68);
+          L = min(0.546 * H, W * 1.18);
+          R = min(L * 0.468, W * 0.395);
           Y = base - L;
           unit = max(0.65, min(L / 440, 1.65));
           seed = 814;
@@ -563,7 +1066,7 @@
         function environment(t) {
           for (const s of stars) {
             const y = s.y * H * 0.69;
-            const a = (0.64 + 0.28 * sin(t * s.speed + s.phase)) * (1 - ease((s.y - 0.71) * 3.6));
+            const a = (0.64 + 0.28 * sin(t * s.speed + s.phase)) * (1 - ease((s.y - 0.51) * 4.1));
             light(
               s.img,
               s.x * W,
@@ -572,130 +1075,243 @@
               a,
             );
           }
-          const cycle = floor(t / 9),
-            u = ((t % 9) - 1.4) / 1.65;
-          if (u > 0 && u < 1) {
-            const x = W * (0.31 + 0.57 * abs(sin(2 + cycle * 4.1))) - L * 0.57 * u,
-              y = H * 0.04 + L * 0.35 * u;
-            c.globalAlpha = sin(PI * u) * 0.6;
-            const grad = c.createLinearGradient(x, y, x + L * 0.19, y - L * 0.117);
-            grad.addColorStop(0, '#fff9db');
-            grad.addColorStop(1, '#b9e0ff00');
+          meteors(t);
+        }
+        function meteors(t) {
+          const since = t - wishTime;
+          const cycle = floor(t / 10),
+            u = ((t % 10) - 1.64) / 1.75;
+          function streak(x, y, dx, dy, opacity) {
+            if (opacity <= 0) return;
+            c.globalAlpha = opacity;
+            const grad = c.createLinearGradient(x, y, x + dx, y + dy);
+            grad.addColorStop(0, '#fff9da');
+            grad.addColorStop(0.35, '#b7e1ff8a');
+            grad.addColorStop(1, '#acc5ff00');
             c.strokeStyle = grad;
             c.lineWidth = unit;
             c.beginPath();
             c.moveTo(x, y);
-            c.lineTo(x + L * 0.19, y - L * 0.117);
+            c.lineTo(x + dx, y + dy);
             c.stroke();
-            light(ice, x, y, 20 * unit, sin(PI * u));
+            light(ice, x, y, 24 * unit, opacity);
+          }
+          if (u > 0 && u < 1)
+            streak(
+              W * (0.4 + 0.48 * abs(sin(2 + cycle * 4.1))) - L * 0.62 * u,
+              H * 0.053 + L * 0.35 * u,
+              L * 0.21,
+              -L * 0.119,
+              sin(u * PI) * 0.68,
+            );
+          if (since < 5.1) {
+            for (let i = 0; i < 15; i++) {
+              const f = (since - i * 0.224) / (1.03 + 0.73 * abs(sin(i * 3.7)));
+              if (f <= 0 || f >= 1) continue;
+              const slope = 0.57 + 0.12 * cos(i * 1.76);
+              const dx = L * (0.68 + 0.45 * abs(cos(i * 3.8)));
+              const x = W * ((i * 0.382) % 1) + dx * (0.71 - f),
+                y = H * (0.11 + 0.12 * sin(i * 17)) + dx * slope * f;
+              streak(x, y, dx * 0.31, -dx * 0.31 * slope, sin(f * PI) * 0.94);
+            }
           }
         }
+
         function ground(t, f) {
-          c.globalAlpha = 0.25 + 0.75 * f;
-          const pulse = 1 + 0.055 * sin(t * 1.46);
-          halo(c, X, base + L * 0.042, R * 1.89 * pulse, L * 0.093, '255,164,72', 0.43);
-          halo(c, X, base + L * 0.042, R * 1.42, L * 0.025, '255,220,143', 0.68);
-          halo(c, X, base - L * 0.28, R * 1.17, L * 0.61, '255,166,67', 0.14);
+          c.globalAlpha = 0.18 + 0.82 * f;
+          const pulse = 1 + 0.046 * sin(t * 1.54),
+            level = base + L * 0.058;
+          halo(c, X, level, R * 1.65 * pulse, L * 0.109, '255,155,61', 0.39);
+          halo(c, X, level, R * 1.11, L * 0.019, '255,217,151', 0.79);
+          halo(c, X, base - L * 0.263, R * 1.17, L * 0.61, '255,166,67', 0.1);
+          // Short streaks on the waves catch and release the light of the tree.
           for (const s of dust) {
             const a = s.a + t * (0.05 + s.v * 0.13),
               r = s.r * pulse;
             const x = X + R * r * cos(a),
-              y = base + L * (0.042 + 0.059 * r * sin(a) - s.v ** 5 * 0.16);
-            light(
-              s.v > 0.26 ? gold : white,
-              x,
-              y,
-              s.size * unit * 1.37,
-              (0.17 + 1.12 * f) * (0.57 + 0.4 * sin(t * 2 + s.p)),
+              y = level + L * (0.046 * r * sin(a) - s.v ** 5 * 0.151);
+            const twinkle = 0.54 + 0.44 * sin(t * 2 + s.p);
+            light(s.v > 0.28 ? gold : white, x, y, s.size * unit * 1.18, (0.13 + 1.04 * f) * twinkle);
+            const d = s.v * s.v,
+              shimmer = 0.51 + 0.48 * cos(t * 3.2 + s.p);
+            c.globalAlpha = shimmer * (1 - d) ** 3 * f * 0.62;
+            const w = (0.006 + 0.089 * s.v + 0.014 * shimmer) * R;
+            c.fillStyle = s.v > 0.55 ? '#ffdeab' : '#ffc571';
+            c.fillRect(
+              X + cos(s.a) * R * (0.05 + s.r * s.r * 0.4) + sin(s.p + 2.3 * t) * w,
+              level + L * (d * 0.2 + 0.003 * sin(2 * t + s.p)),
+              w,
+              0.72 * unit,
             );
           }
         }
+
         function crown(t, f) {
           if (f <= 0) return;
-          const pulse = 0.5 + 0.5 * sin(t * 2.6),
-            s = L * 0.049 * (0.95 + 0.09 * pulse) * (0.62 + 0.38 * f);
+          const pulse = 0.5 + 0.5 * sin(t * 2.6);
+          const heat = 1 - ease((t - wishTime) / 2.2);
+          const s = L * 0.051 * (0.972 + 0.058 * pulse + 0.27 * heat) * (0.6 + 0.4 * f);
           c.save();
-          c.translate(X, Y - L * 0.034);
+          c.translate(X, Y - L * 0.035);
           c.globalAlpha = f;
-          halo(c, 0, 0, s * 5, s * 5, '255,170,56', 0.35 + 0.18 * pulse);
-          halo(c, 0, 0, s * 6, s * 0.095, '255,205,116', 0.59);
-          halo(c, 0, 0, s * 0.085, s * 4, '255,212,134', 0.58);
+          halo(c, 0, 0, s * 6, s * 6, '255,166,55', 0.29 + 0.16 * pulse + 0.42 * heat);
+          halo(c, 0, 0, s * 6.7, s * 0.078, '255,198,111', 0.72);
+          halo(c, 0, 0, s * 0.063, s * 4, '255,212,134', 0.64);
           c.scale(s, s);
+          c.globalCompositeOperation = 'source-over';
+          c.lineWidth = 0.031;
+          c.strokeStyle = '#fff7c4';
           for (let i = 0; i < 10; i++) {
             const a = (i * PI) / 5,
               b = a + PI / 5,
-              r = i % 2 ? 0.423 : 1,
-              h = i % 2 ? 1 : 0.423;
-            c.fillStyle = i % 2 ? '#ffc04e' : '#fff9d7';
+              r = i % 2 ? 0.411 : 1,
+              h = i % 2 ? 1 : 0.411;
+            const g = c.createLinearGradient(0, 0, sin(a) * r, -cos(a) * r);
+            g.addColorStop(0, '#fffbe3');
+            g.addColorStop(0.65, i % 2 ? '#ef9826' : '#ffe78e');
+            g.addColorStop(1, i % 2 ? '#ffd272' : '#fffbea');
+            c.fillStyle = g;
             c.beginPath();
             c.moveTo(0, 0);
             c.lineTo(sin(a) * r, -cos(a) * r);
             c.lineTo(sin(b) * h, -cos(b) * h);
-            c.closePath();
             c.fill();
+            c.stroke();
           }
-          halo(c, 0, 0, 1.2, 1.2, '255,229,140', 0.69);
+          c.globalCompositeOperation = 'lighter';
+          halo(c, 0, 0, 0.78, 0.78, '255,211,115', 0.73);
+          for (let i = 0; i < 5; i++) {
+            const a = (i * tau) / 5;
+            light(flare, sin(a), -cos(a), 1.31, f * (0.51 + 0.49 * sin(t * 2.1 + 2.4 * i)) ** 5);
+          }
           c.restore();
         }
+
+        function deflect(x, y) {
+          if (pointer.power < 0.002) return 0;
+          const reach = min(105, L * 0.23);
+          const distance2 = (x - pointer.x) ** 2 + (y - pointer.y) ** 2;
+          return max(0, 1 - distance2 / (reach * reach)) ** 2 * pointer.power * 0.54;
+        }
+
+        // The front arc catches the most light. The back passes behind the needles.
+        function silk(t, spin, breathing, amount) {
+          if (amount < 0.004) return;
+          c.save();
+          c.lineJoin = 'round';
+          c.lineCap = 'round';
+          for (let j = 0; j < 5; j++) {
+            c.lineWidth = [5.8, 2.5, 0.92, 0.61, 0.45][j] * unit;
+            c.strokeStyle = ['#ff800d', '#ffc24a', '#fff3b3', '#ffdb81', '#fff3ce'][j];
+            const intensity = [0.09, 0.22, 0.73, 0.62, 0.55][j] * amount;
+            let x, y;
+            for (let i = 0; i <= 240; i++) {
+              const u = i / 240,
+                a = turnAt(u) + spin,
+                z = sin(a),
+                r = radiusAt(u) * breathing;
+              const offset = j < 3 ? 0 : (j === 3 ? 1 : -1) * (0.008 + 0.017 * sin(u * 28 + t * 0.78));
+              if (i % 5 === 0 && i > 0) {
+                c.globalAlpha =
+                  intensity * (0.065 + 0.935 * ease((sin(a - 0.2) + 0.29) * 1.58)) * ease((1 - u) * 12);
+                c.stroke();
+              }
+              if (i % 5 === 0) {
+                c.beginPath();
+                if (i > 0) c.moveTo(x, y);
+              }
+              x = X + R * (r + offset) * cos(a);
+              y = Y + L * (dropAt(u) + 0.058 * z * r + offset);
+              const force = deflect(x, y);
+              x += (x - pointer.x) * force;
+              y += (y - pointer.y) * force;
+              c.lineTo(x, y);
+            }
+          }
+          c.restore();
+          for (let i = 0; i < 6; i++) {
+            const u = (i / 6 + t * 0.029) % 1;
+            const a = turnAt(u) + spin,
+              z = sin(a),
+              r = radiusAt(u) * breathing;
+            const brightness = ease(z * 2) * ease(u * 14) * ease((1 - u) * 12) * amount;
+            const x = X + R * r * cos(a),
+              y = Y + L * (dropAt(u) + 0.058 * z * r);
+            const force = deflect(x, y);
+            light(flare, x + (x - pointer.x) * force, y + (y - pointer.y) * force, 47 * unit, brightness);
+          }
+        }
         function tree(t, phase, dt) {
-          const spin = t * 0.103,
+          const spin = t * 0.112 + spinAngle,
             breathing = 1 + 0.013 * sin(t * 1.43),
             click = t - burst;
           // Bend part of the field into two soft spiral arms before it opens out.
           const galaxy =
-            ease((phase - 14) / 5) * (1 - ease((phase - 21) / 3)) +
-            0.76 * ease(phase / 2) * (1 - ease((phase - 2) / 3));
-          const range = min(105, L * 0.23),
-            range2 = range * range;
+            ease((phase - 15) / 5) * (1 - ease((phase - 22) / 4)) +
+            0.63 * ease(phase / 1.65) * (1 - ease((phase - 1.65) / 3));
+          const flash = click > 3.8 ? 0 : ease(click / 0.76) * (1 - ease((click - 1) / 2.48));
+          const intact = ease((phase - 3.28) / 1.56) * (1 - ease((phase - 15.4) / 1.64)) * (1 - flash);
+          silk(t, spin, breathing, intact);
+          const sinceWish = t - wishTime;
+          const wishLine = sinceWish * 0.82 - 0.12;
           const trail = dt > 0 ? min(1, 0.022 / dt) : 0;
           const dim = (compact ? 1.31 : 1.15) / sqrt(0.36 + 0.64 * quality);
           c.strokeStyle = '#ffdfaa';
           c.lineWidth = 0.83 * unit;
-          for (let i = 0; i < limit; i++) {
+          for (let i = 0; i < points.length; i++) {
             const p = points[i];
+            const visibility =
+              p.type < 2 ? clamp(((p.type === 0 ? quality : 0.35 + 0.65 * quality) - p.drift) * 10 + 1) : 1;
+            if (!visibility) {
+              p.lastX = NaN;
+              continue;
+            }
             // Staggered smoothstep envelopes have zero velocity on both sides of the wrap.
+            const rise = (1 - p.y) * 1.33 + p.lag * 0.36;
             const f =
-              ease((phase - p.lag * 0.78) / (3.7 + p.drift * 0.85)) *
-              (1 - ease((phase - 14 - p.lag) / (5.1 + p.drift)));
+              ease((phase - rise) / (2.52 + p.drift * 0.55)) *
+              (1 - ease((phase - 15 - p.lag - 0.76 * p.y) / (4.24 + p.drift)));
             const loose = 1 - f;
-            const a = p.a + spin + 0.031 * sin(t * p.speed + p.p);
+            const a = p.a + spin + (p.type === 1 ? 0.006 : 0.032) * sin(t * p.speed + p.p);
             const z = sin(a),
               depth = 0.5 + 0.5 * z,
               r = p.r * breathing;
             let x = X + R * r * cos(a),
-              y = Y + L * (p.y + 0.046 * z * r + 0.004 * sin(p.p + t * p.speed));
+              y = Y + L * (p.y + 0.058 * z * r + (p.type === 1 ? 0.001 : 0.004) * sin(p.p + t * p.speed));
             if (loose > 0) {
-              const orbit = p.angle + t * 0.055 * p.speed + p.turn * f;
-              const band = galaxy * ease((p.speed - 0.46) * 2.05);
-              const winding = p.dist * 6.8 + t * 0.31 + (i % 2) * PI + p.turn * 0.19;
+              const orbit = p.angle + t * 0.063 * p.speed + p.turn * f + spinAngle * 0.42;
+              const band = galaxy * ease((p.speed - 0.35) * 2.32);
+              const winding = p.dist * 8.1 + t * 0.302 + spinAngle * 0.5 + (i % 2) * PI + p.turn * 0.19;
               const dx = W * p.dist * (0.68 * cos(orbit) * (1 - band) + 0.52 * cos(winding) * band);
               const dy = H * p.dist * (0.56 * sin(orbit) * (1 - band) + 0.28 * sin(winding - 0.55) * band);
               const arc = sin(f * PI) * p.turn * 0.31;
               x += (X + dx - x) * loose - dy * arc;
               y += (H * 0.416 + dy - y) * loose + dx * arc * 0.51;
             }
+            // The shockfront travels from the touch point, then curls back.
+            let beam = 0;
             if (click < 3.8) {
-              const u = click - p.lag * 0.24;
-              const push = ease(u / 0.89) * (1 - ease((u - 0.89) / 2.5)) * L * (0.08 + 0.54 * p.drift);
-              x += cos(p.p + u * 0.54) * push;
-              y += sin(p.p + u * 0.54) * push * 0.8;
+              const dx = (x - X) / L - impact.x,
+                dy = (y - Y) / L - impact.y;
+              const dist = sqrt(dx * dx + dy * dy);
+              const u = click - min(0.57, dist * 0.38 + p.lag * 0.117);
+              const push =
+                ease(u / 0.87) * (1 - ease((u - 0.87) / 2.33)) * L * (0.11 + 0.5 * p.dist * p.dist);
+              const twist = p.p + 0.69 * u;
+              x += (cos(twist) * 0.71 + (dx / (0.09 + dist)) * 0.43) * push * (compact ? 0.94 : 1.38);
+              y += (sin(twist) * 0.71 + (dy / (0.09 + dist)) * 0.43) * push * 0.78;
+              beam = 1 - ease(abs(u - 0.29) * 3.4);
             }
-            if (pointer.power > 0.002) {
-              const dx = x - pointer.x,
-                dy = y - pointer.y,
-                d2 = dx * dx + dy * dy;
-              if (d2 < range2) {
-                const strength = (1 - d2 / range2) ** 2 * pointer.power * 0.67;
-                x += dx * strength;
-                y += dy * strength;
-              }
-            }
+            const force = deflect(x, y);
+            x += (x - pointer.x) * force;
+            y += (y - pointer.y) * force;
+            if (sinceWish < 2) beam += 1 - ease(abs(p.y - wishLine) * 5.4);
             const twinkle = 0.5 + 0.5 * sin(t * (1.7 + p.speed * 1.9) + p.p);
             const glint = p.type === 2;
             const front = p.type === 1 ? ease((z + 0.45) * 1.6) : depth;
             let alpha = p.alpha * (0.63 + 0.37 * twinkle) * (0.31 + 0.69 * front);
             if (glint) alpha = pow(twinkle, 4) * (0.2 + depth);
-            if (p.type === 3) alpha = ease(z * 1.5 + 0.52);
+            if (p.type === 3) alpha = ease(z * 1.65 + 0.44);
             const fade = 1 - 0.93 * ease((y / H - 0.72) / 0.065);
             alpha = (alpha * f + (0.24 + 0.61 * twinkle) * loose * p.alpha) * fade;
             const scale =
@@ -703,9 +1319,8 @@
               (p.type < 2 ? dim * (1 + f * 0.64 + loose * 0.21) : 1) *
               (f * (0.82 + 0.34 * depth) + loose * (p.type > 1 ? 0.45 : 0.93));
             const size = p.size * scale * (glint ? 0.6 + 0.7 * twinkle : 0.87 + 0.23 * twinkle);
-            const visibility =
-              p.type < 2 ? clamp(((p.type === 0 ? quality : 0.35 + 0.65 * quality) - p.drift) * 10 + 1) : 1;
-            if (visibility > 0 && x > -40 && x < W + 40 && y > -40 && y < H + 40) {
+            alpha *= 1 + beam * 0.83 + force;
+            if (x > -40 && x < W + 40 && y > -40 && y < H + 40) {
               const vx = x - p.lastX,
                 vy = y - p.lastY;
               if (trail && vx * vx + vy * vy > 1.1 && p.size > 7) {
@@ -715,7 +1330,9 @@
                 c.lineTo(x - vx * trail, y - vy * trail);
                 c.stroke();
               }
-              light(p.img, x, y, size, alpha * visibility);
+              if (p.type === 3) c.globalCompositeOperation = 'source-over';
+              light(p.img, x, y, size * (1 + beam * 0.31 + force * 0.39), alpha * visibility);
+              if (p.type === 3) c.globalCompositeOperation = 'lighter';
             }
             p.lastX = x;
             p.lastY = y;
@@ -733,6 +1350,20 @@
               (0.34 + 0.25 * sin(t + s.phase)) * (y > 0.76 * H ? 0.46 : 1),
             );
           }
+          for (let i = 0; i < sparks.length; i++) {
+            const s = sparks[i],
+              age = t - s.born;
+            if (age > 1.24 || age < 0) continue;
+            const u = age / 1.24;
+            const dist = (4 + s.v * 31) * unit * u;
+            light(
+              i % 7 === 0 ? flare : i % 4 ? cream : white,
+              s.x + cos(s.angle + u) * dist,
+              s.y + sin(s.angle + u) * dist + 32 * u * u,
+              (i % 7 === 0 ? 24 : 7 + s.v * 7) * unit * (1 - u * 0.72),
+              0.96 * (1 - u) ** 1.7,
+            );
+          }
           for (let n = waves.length - 1; n >= 0; n--) {
             const w = waves[n],
               u = (time - w.start) / (reduced.matches ? 0.65 : 1.65);
@@ -745,7 +1376,8 @@
             c.strokeStyle = '#ffebb6';
             c.lineWidth = 1;
             c.beginPath();
-            c.arc(w.x, w.y, r, 0, tau);
+            const flatten = w.water && !reduced.matches ? 0.22 : 1;
+            c.ellipse(w.x, w.y, r, r * flatten, 0, 0, tau);
             c.stroke();
             for (let i = 0; i < 68; i++) {
               const a = i * 2.4 + u * 0.4,
@@ -753,7 +1385,7 @@
               light(
                 i % 4 ? cream : flare,
                 w.x + cos(a) * d,
-                w.y + sin(a) * d,
+                w.y + sin(a) * d * flatten,
                 unit * (7 + 8 * cos(i) ** 4),
                 (1 - u) ** 2,
               );
@@ -762,18 +1394,19 @@
         }
         function render(dt) {
           const t = reduced.matches ? 8 : time,
-            phase = reduced.matches ? 8 : phaseTime % 24;
-          const formed = ease((phase - 2.4) / 3) * (1 - ease((phase - 14.5) / 4.9));
+            phase = reduced.matches ? 8 : phaseTime % 26;
+          const formed = ease((phase - 1.64) / 2.88) * (1 - ease((phase - 15.5) / 4.93));
+          const shock = 1 - ease(abs(t - burst - 1.33) / 1.33);
           c.clearRect(0, 0, W, H);
           c.globalCompositeOperation = 'lighter';
           environment(t);
           c.globalCompositeOperation = 'source-over';
-          c.globalAlpha = formed;
-          halo(c, X, Y + L * 0.74, R * 1.65, L * 0.66, '1,9,20', 0.87);
+          c.globalAlpha = formed * (1 - shock * 0.68);
+          halo(c, X, Y + L * 0.74, R * 1.74, L * 0.68, '1,11,23', 0.91);
           c.globalCompositeOperation = 'lighter';
-          ground(t, formed);
+          ground(t, formed * (1 - 0.54 * shock));
           tree(t, phase, dt);
-          crown(t, ease((phase - 5.35) / 1.16) * (1 - ease((phase - 14.6) / 2)));
+          crown(t, ease((phase - 4.6) / 0.95) * (1 - ease((phase - 15.46) / 1.81)));
           foreground(t);
         }
         function tick(now) {
@@ -784,16 +1417,25 @@
           time += dt;
           // A tap takes the current pose back to the lit part of the cycle.
           if (time - burst < 3.8) {
-            const target = releasePhase > 19 ? 30.7 : min(12, max(6.7, releasePhase));
+            const target = releasePhase > 20 ? 32.7 : min(12, max(6.7, releasePhase));
             phaseTime = releasePhase + (target - releasePhase) * ease((time - burst) / 3.8);
+          } else if (time < holdUntil && phaseTime > 6 && phaseTime < 16.11) {
+            // Hold the lit pose during a wish, even at the start of a dissolve.
+            if (phaseTime > 14.9) phaseTime = max(14.9, phaseTime - dt);
           } else phaseTime += dt;
-          pointer.power += ((pointer.active ? 1 : 0) - pointer.power) * (1 - Math.exp(-dt * 8));
+          phaseTime %= 26;
+          updateGestures(dt);
           if (!reduced.matches && elapsed > 0) {
             cost += elapsed;
             samples++;
             if (samples === 35) {
               const avg = cost / samples;
               qualityGoal = min(1, max(0.48, qualityGoal + (avg > 0.026 ? -0.2 : avg < 0.019 ? 0.06 : 0)));
+              // Lower only the moving layer if sustained frame time exceeds 33ms.
+              if (avg > 0.033 && qualityGoal < 0.75 && canvas.width / W > 1.5) {
+                pixelCap = 1.5;
+                fitAnimation();
+              }
               samples = cost = 0;
             }
             quality += (qualityGoal - quality) * dt;
@@ -808,42 +1450,209 @@
           frame = prev = 0;
           if (!document.hidden) frame = requestAnimationFrame(tick);
         }
-        function move(e) {
-          if (reduced.matches) return;
-          pointer.x = e.clientX;
-          pointer.y = e.clientY;
-          pointer.active = true;
-        }
-        canvas.addEventListener('pointermove', move);
-        canvas.addEventListener('pointerdown', (e) => {
-          move(e);
-          if (waves.length >= 5) waves.shift();
-          waves.push({ x: e.clientX, y: e.clientY, start: time });
-          const y = (e.clientY - Y) / L;
-          if (
-            !reduced.matches &&
-            y > -0.14 &&
-            y < 1.17 &&
-            abs(e.clientX - X) < R * (0.38 + 0.9 * y) &&
-            time - burst > 3.8
-          ) {
-            burst = time;
-            releasePhase = phaseTime % 24;
+        const words = document.getElementById('greeting');
+        const original = words.textContent;
+        const wishes = [
+          '愿你心之所向，皆有星光。',
+          '愿你等的人，也正奔向你。',
+          '愿这个冬天，有人与你看雪。',
+          '愿你岁岁欢喜，夜夜安宁。',
+          '愿来年的风，捎来好消息。',
+        ];
+        let choice = 0,
+          restoreWords,
+          swapWords,
+          holdUntil = 0;
+        function say(message) {
+          clearTimeout(swapWords);
+          if (reduced.matches) {
+            words.classList.remove('changing');
+            words.textContent = message;
+            return;
           }
+          words.classList.add('changing');
+          swapWords = setTimeout(() => {
+            words.textContent = message;
+            words.classList.remove('changing');
+          }, 480);
+        }
+
+        const starY = () => Y - L * 0.035;
+        function targetAt(x, y) {
+          const dy = (y - Y) / L;
+          if (
+            (reduced.matches || (phaseTime >= 4.88 && phaseTime <= 16.1)) &&
+            Math.hypot(x - X, y - starY()) < max(29, L * 0.085)
+          )
+            return 'star';
+          if (dy > -0.14 && dy < 1.16 && abs(x - X) < R * (0.27 + 0.89 * dy)) return 'tree';
+          return 'sky';
+        }
+        function tap(x, y, hit) {
+          if (waves.length >= 5) waves.shift();
+          waves.push({ x, y, start: time, water: y > base + L * 0.042 });
+          if (hit === 'star') {
+            if (!reduced.matches) wishTime = time;
+            holdUntil = time + 6.1;
+            say(wishes[choice++ % wishes.length]);
+            clearTimeout(restoreWords);
+            restoreWords = setTimeout(() => say(original), 5500);
+            chime([79, 84, 88, 91, 96]);
+          } else if (hit === 'tree' && !reduced.matches && time - burst > 3.8) {
+            burst = time;
+            releasePhase = phaseTime;
+            impact.x = (x - X) / L;
+            impact.y = (y - Y) / L;
+            chime([72, 79, 84]);
+          } else chime([79 + (Math.round((x / W) * 4) % 3) * 2]);
           if (!frame) restart();
+        }
+
+        // Collect motion samples independently of the rendering frequency.
+        // A drag turns the whole tree; a short press always remains a tap.
+        const impact = { x: 0, y: 0 };
+        const pointer = {
+          id: null,
+          x: 0,
+          y: 0,
+          tx: 0,
+          ty: 0,
+          downX: 0,
+          downY: 0,
+          drag: false,
+          lastMove: -10,
+          power: 0,
+          velocity: 0,
+          stamp: 0,
+          turn: 0,
+        };
+        const sparks = Array.from({ length: 168 }, () => ({ born: -10 }));
+        let pen = 0;
+        function move(e) {
+          if (!e.isPrimary || (pointer.id !== null && e.pointerId !== pointer.id)) return;
+          const p = pointer,
+            x = e.clientX,
+            y = e.clientY;
+          const dx = x - p.tx,
+            dy = y - p.ty;
+          const elapsed = max(0.008, (e.timeStamp - p.stamp) / 1000);
+          if (p.id !== null && Math.hypot(x - p.downX, y - p.downY) > 7) p.drag = true;
+          const cursor = p.drag ? 'grabbing' : targetAt(x, y) === 'sky' ? 'default' : 'pointer';
+          if (canvas.style.cursor !== cursor) canvas.style.cursor = cursor;
+          if (!reduced.matches) {
+            if (p.drag) {
+              const da = (-dx * 1.53) / max(90, R);
+              p.turn += da;
+              p.velocity = p.velocity * 0.32 + max(-5, min(5, da / elapsed)) * 0.68;
+              holdUntil = max(holdUntil, time + 1.2);
+            }
+            if (time - p.lastMove < 0.18) {
+              const count = min(16, Math.ceil(Math.hypot(dx, dy) / 5));
+              for (let i = 0; i < count; i++) {
+                const s = sparks[pen++ % sparks.length];
+                s.x = x - (dx * i) / count;
+                s.y = y - (dy * i) / count;
+                s.born = time;
+                s.v = rand();
+                s.angle = rand() * tau;
+              }
+            } else {
+              p.x = x;
+              p.y = y;
+            }
+            p.lastMove = time;
+          }
+          p.tx = x;
+          p.ty = y;
+          p.stamp = e.timeStamp;
+        }
+        function release() {
+          pointer.id = null;
+          pointer.drag = false;
+          canvas.style.cursor = '';
+        }
+        canvas.addEventListener('pointerdown', (e) => {
+          if (!e.isPrimary || e.button !== 0 || pointer.id !== null) return;
+          pointer.id = e.pointerId;
+          pointer.velocity = 0;
+          pointer.downX = pointer.tx = e.clientX;
+          pointer.downY = pointer.ty = e.clientY;
+          pointer.stamp = e.timeStamp;
+          canvas.setPointerCapture(e.pointerId);
+          move(e);
         });
-        for (const event of ['pointerup', 'pointercancel', 'pointerleave'])
-          canvas.addEventListener(event, () => (pointer.active = false));
-        document.addEventListener('visibilitychange', restart);
+        canvas.addEventListener('pointermove', move);
+        canvas.addEventListener('pointerup', (e) => {
+          if (pointer.id !== e.pointerId) return;
+          if (!pointer.drag && Math.hypot(e.clientX - pointer.downX, e.clientY - pointer.downY) <= 7)
+            tap(e.clientX, e.clientY, targetAt(e.clientX, e.clientY));
+          if (e.timeStamp - pointer.stamp > 90) pointer.velocity = 0;
+          release();
+        });
+        canvas.addEventListener('lostpointercapture', (e) => {
+          if (e.pointerId === pointer.id) {
+            pointer.velocity = 0;
+            release();
+          }
+        });
+        canvas.addEventListener('click', (e) => {
+          if (e.detail === 0) tap(X, Y + L * 0.5, 'tree');
+        });
+        window.addEventListener('keydown', (e) => {
+          if (e.altKey || e.ctrlKey || e.metaKey || e.target === box) return;
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            if (!e.repeat) tap(X, Y + L * 0.5, 'tree');
+          } else if (e.key.toLowerCase() === 'w' && !e.repeat) tap(X, starY(), 'star');
+          else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            const dir = e.key === 'ArrowLeft' ? 1 : -1;
+            if (reduced.matches) {
+              spinAngle += dir * 0.21;
+              render(0);
+            } else {
+              pointer.turn += dir * 0.34;
+              holdUntil = max(holdUntil, time + 1.2);
+            }
+          }
+        });
+        function updateGestures(dt) {
+          const p = pointer;
+          const step = 1 - Math.exp(-dt * 20);
+          p.x += (p.tx - p.x) * step;
+          p.y += (p.ty - p.y) * step;
+          p.power += ((time - p.lastMove < 0.21 ? 1 : 0) - p.power) * (1 - Math.exp(-dt * 9));
+          if (p.id === null) {
+            p.turn += p.velocity * dt;
+            p.velocity *= Math.exp(-dt * 4.1);
+          }
+          const turn = p.turn * step;
+          spinAngle += turn;
+          p.turn -= turn;
+        }
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            release();
+            pointer.velocity = 0;
+          }
+          soundState();
+          restart();
+        });
         reduced.addEventListener('change', () => {
-          pointer.power = 0;
-          pointer.active = false;
+          pointer.power = pointer.turn = pointer.velocity = 0;
+          pointer.lastMove = burst = wishTime = -10;
+          for (const s of sparks) s.born = -10;
           waves.length = 0;
-          burst = -10;
+          holdUntil = 0;
           time = phaseTime = 8;
           restart();
         });
-        window.addEventListener('resize', resize);
+        // Let the compositor scale the existing frame during viewport transitions.
+        let fitTimer;
+        window.addEventListener('resize', () => {
+          clearTimeout(fitTimer);
+          fitTimer = setTimeout(resize, 100);
+        });
         resize();
         restart();
       })();
@@ -858,9 +1667,9 @@ This license is copied below, and is also available with a FAQ at:
 http://scripts.sil.org/OFL
 
 
-———————————————————--
+—————————————————————
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
-———————————————————--
+—————————————————————
 
 PREAMBLE
 The goals of the Open Font License (OFL) are to stimulate worldwide
